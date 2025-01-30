@@ -19,6 +19,17 @@ public class RegraDistribuicaoModel implements Serializable {
     private EmpresaModel empresaModel;
     private String mensagemErro;
 
+    public RegraDistribuicaoModel() {
+
+    }
+
+    public RegraDistribuicaoModel(String id, EmpresaModel empresaModel, DimensaoModel dimensaoModel) {
+
+        this.id = id;
+        this.empresaModel = empresaModel;
+        this.dimensaoModel = dimensaoModel;
+    }
+
     public String getDescricao() {
         return descricao;
     }

@@ -143,7 +143,7 @@ public class RadioNotaFiscalSaidaDAO {
 
         model.setInterfaceId(broker.getSequenceNextValue("radio_nff_saida_linha_id_seq"));
 
-        broker.setSQL("INSERT INTO RADIO_NFF_SAIDA_LINHA (ID, ITEM, QUANTIDADE, VALOR, CODIGO_IMPOSTO, RADIO_NFF_SAIDA_ID, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, U_SECUNDAGEM, DESCRICAO, DEPOSITO_ID, UTILIZACAO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        broker.setSQL("INSERT INTO RADIO_NFF_SAIDA_LINHA (ID, ITEM, QUANTIDADE, VALOR, CODIGO_IMPOSTO, RADIO_NFF_SAIDA_ID, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, U_SECUNDAGEM, DESCRICAO, DEPOSITO_ID, UTILIZACAO_ID, UNIDADE_NEGOCIO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 model.getInterfaceId(),
                 model.getItemModel().getId(),
                 model.getQuantidade(),
@@ -157,7 +157,8 @@ public class RadioNotaFiscalSaidaDAO {
                 model.getuSegundagem(),
                 model.getDescricao(),
                 model.getEstoqueModel().getId(),
-                model.getUtilizacaoModel().getId());
+                model.getUtilizacaoModel().getId(),
+                model.getUnidadeNegocioModel().getId());
 
         broker.execute();
 

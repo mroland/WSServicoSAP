@@ -23,7 +23,7 @@ public class RegraDistribuicaoBusiness {
     
     public RegraDistribuicaoModel obter(RegraDistribuicaoModel model){
         
-        return new RegraDistribuicaoDAO().obter(model, this.jndi);
+        return new RegraDistribuicaoDAO().obter(model);
         
     }
     

@@ -3,7 +3,6 @@ package br.com.atarde.wsservicosap.dao;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
-import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaModel;
 import br.com.topsys.database.TSDataBaseBrokerIf;
 import br.com.topsys.database.factory.TSDataBaseBrokerFactory;
 import br.com.topsys.exception.TSApplicationException;
@@ -141,7 +140,7 @@ public class EasyclassNotaFiscalSaidaDAO {
 
         model.setInterfaceId(broker.getSequenceNextValue("easyclass_nff_saida_linha_id_seq"));
 
-        broker.setSQL("INSERT INTO EASYCLASS_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR_UNITARIO,VALOR,CODIGO_IMPOSTO,EASYCLASS_NFF_SAIDA_ID,U_CMXCOL,U_AREA,U_QUANTIDADE_INSERCOES,U_TOTAL_CMXCOL,U_VALOR_UNITARIO, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, UTILIZACAO_ID, DEPOSITO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        broker.setSQL("INSERT INTO EASYCLASS_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR_UNITARIO,VALOR,CODIGO_IMPOSTO,EASYCLASS_NFF_SAIDA_ID,U_CMXCOL,U_AREA,U_QUANTIDADE_INSERCOES,U_TOTAL_CMXCOL,U_VALOR_UNITARIO, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, UTILIZACAO_ID, DEPOSITO_ID, UNIDADE_NEGOCIO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 model.getInterfaceId(),
                 model.getItemModel().getId(),
                 model.getQuantidade(),
@@ -159,7 +158,8 @@ public class EasyclassNotaFiscalSaidaDAO {
                 model.getCstIPIModel().getCodigo(),
                 model.getCstPISModel().getCodigo(),
                 model.getUtilizacaoModel().getId(),
-                model.getEstoqueModel().getId());
+                model.getEstoqueModel().getId(),
+                model.getUnidadeNegocioModel().getId());
 
         broker.execute();
 

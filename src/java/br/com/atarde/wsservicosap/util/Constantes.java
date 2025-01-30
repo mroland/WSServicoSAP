@@ -178,6 +178,7 @@ public class Constantes {
     public static final String SAIDAMERCADORIA = "Favor instanciar objeto SaidaMercadoriaModel.";
     public static final String OBJETO_OBRIGATORIO_SAIDAMERCADORIA_LINHA = "Favor instanciar Lista SaidaMercadoriaLinhaModel. ";
     public static final String OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO = "Favor instanciar objeto RegraDistribuicaoModel ou regraDistribuicaoModdel.id invalido para dimensao desejada.";
+    public static final String OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO_UNIDADE_NEGOCIO = "Favor instanciar objeto unidadeNegocioModel ou unidadeNegocioModel.id invalido para dimensao desejada.";
     public static final String OBJETO_OBRIGATORIO_DIMENSAO = "Favor instanciar objeto DimensaoModel ou dimensao invalida.";
     public static final String QUANTIDADE = "Favor informar quantidade > 0.";
     public static final String DESPESA_ADICIONAL_LIST = "Favor instanciar Lista DespesaAdicionalModel ou adicionar um objeto do tipo DespesaAdicionalModel a esta lista.";

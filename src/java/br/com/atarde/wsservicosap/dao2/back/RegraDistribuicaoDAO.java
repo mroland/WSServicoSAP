@@ -17,14 +17,14 @@ public class RegraDistribuicaoDAO {
     public RegraDistribuicaoDAO() {
     }
 
-    public RegraDistribuicaoModel obter(RegraDistribuicaoModel model, String jndi) {
-        
-        TSDataBaseBrokerIf broker = TSDataBaseBrokerFactory.getDataBaseBrokerIf(jndi);
-        
-        broker.setPropertySQL("regradistribuicaodao.obter", model.getDimensaoModel().getId(), model.getId());
-        
-        return (RegraDistribuicaoModel) broker.getObjectBean(RegraDistribuicaoModel.class, "id");
-             
+    public RegraDistribuicaoModel obter(RegraDistribuicaoModel model) {
+
+        TSDataBaseBrokerIf broker = TSDataBaseBrokerFactory.getDataBaseBrokerIf(model.getEmpresaModel().getJndi());
+
+        broker.setSQL("SELECT OOCR.\"OcrCode\", OOCR.\"OcrName\" FROM " + model.getEmpresaModel().getDbInstancia() + ".OOCR WHERE OOCR.\"DimCode\" = ? AND OOCR.\"OcrCode\" = ?", model.getDimensaoModel().getId(), model.getId());
+
+        return (RegraDistribuicaoModel) broker.getObjectBean(RegraDistribuicaoModel.class, "id", "descricao");
+
     }
-    
+
 }

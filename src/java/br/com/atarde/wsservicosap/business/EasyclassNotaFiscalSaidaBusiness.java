@@ -3,6 +3,7 @@ package br.com.atarde.wsservicosap.business;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao.EasyclassNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
+import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.CSTModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaLinhaModel;
@@ -10,6 +11,7 @@ import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
 import br.com.atarde.wsservicosap.model.FilialModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
 import br.com.atarde.wsservicosap.util.Constantes;
@@ -127,7 +129,7 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                     if (this.nota.getUObservacao().length() > 250) {
 
                         retorno.append(Constantes.OBJETO_OBRIGATORIO_U_OBSERVACAO + "\n");
-                        
+
                     } else {
 
                         this.nota.setUObservacao(this.nota.getUObservacao().toUpperCase());
@@ -178,6 +180,12 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                         if ((!TSUtil.isEmpty(Utilitarios.tratarLong(linha.getUtilizacaoModel().getId())) && TSUtil.isEmpty(new UtilizacaoDAO().obter(new UtilizacaoModel(linha.getUtilizacaoModel().getId(), linha.getEmpresaModel()))))) {
 
                             retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_UTILIZACAO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                        }
+
+                        if (TSUtil.isEmpty(linha.getUnidadeNegocioModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getId()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel().getId()) || (!TSUtil.isEmpty(Utilitarios.tratarString(linha.getUnidadeNegocioModel().getId())) && TSUtil.isEmpty(new RegraDistribuicaoDAO().obter(new RegraDistribuicaoModel(linha.getUnidadeNegocioModel().getId(), linha.getEmpresaModel(), linha.getUnidadeNegocioModel().getDimensaoModel()))))) {
+
+                            retorno.append(Constantes.OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO_UNIDADE_NEGOCIO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                         }
 

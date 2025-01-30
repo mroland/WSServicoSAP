@@ -7,9 +7,6 @@ package br.com.atarde.wsservicosap.dao;
 import br.com.atarde.wsservicosap.model.ClassificacaoModel;
 import br.com.topsys.database.TSDataBaseBrokerIf;
 import br.com.topsys.database.factory.TSDataBaseBrokerFactory;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 /**
  *

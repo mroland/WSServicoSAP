@@ -1,15 +1,20 @@
 package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.ClassificadosExecucaoNotaFiscalSaidaDAO;
+import br.com.atarde.wsservicosap.dao.EstoqueDAO;
+import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
+import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
 import br.com.atarde.wsservicosap.model.FilialModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
 import br.com.atarde.wsservicosap.util.Constantes;
+import br.com.atarde.wsservicosap.util.Utilitarios;
 import br.com.topsys.exception.TSApplicationException;
 import br.com.topsys.util.TSUtil;
 import java.util.List;
@@ -102,6 +107,24 @@ public class ClassificadosExecucaoNotaFiscalSaidaBusiness extends NotaFiscalSaid
                     } else {
 
                         linha.getEstoqueModel().setId("199");
+
+                    }
+
+                    if ((!TSUtil.isEmpty(Utilitarios.tratarString(linha.getEstoqueModel().getId())) && TSUtil.isEmpty(new EstoqueDAO().obter(new EstoqueModel(linha.getEstoqueModel().getId(), linha.getEmpresaModel()))))) {
+
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_LINHA_ITEM_ESTOQUE + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                    }
+
+                    if ((!TSUtil.isEmpty(Utilitarios.tratarLong(linha.getUtilizacaoModel().getId())) && TSUtil.isEmpty(new UtilizacaoDAO().obter(new UtilizacaoModel(linha.getUtilizacaoModel().getId(), linha.getEmpresaModel()))))) {
+
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_UTILIZACAO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                    }
+
+                    if (TSUtil.isEmpty(linha.getUnidadeNegocioModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getId()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel().getId()) || (!TSUtil.isEmpty(Utilitarios.tratarString(linha.getUnidadeNegocioModel().getId())) && TSUtil.isEmpty(new RegraDistribuicaoDAO().obter(new RegraDistribuicaoModel(linha.getUnidadeNegocioModel().getId(), linha.getEmpresaModel(), linha.getUnidadeNegocioModel().getDimensaoModel()))))) {
+
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO_UNIDADE_NEGOCIO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                     }
 

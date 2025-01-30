@@ -94,7 +94,7 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
 
         model.setInterfaceId(broker.getSequenceNextValue("classificados_execucao_nff_saida_linha_id_seq"));
 
-        broker.setSQL("INSERT INTO CLASSIFICADOS_EXECUCAO_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR,CODIGO_IMPOSTO,CLASSIFICADOS_EXECUCAO_NFF_SAIDA_ID, UTILIZACAO_ID, DEPOSITO_ID) VALUES (?,?,?,?,?,?,?,?)",
+        broker.setSQL("INSERT INTO CLASSIFICADOS_EXECUCAO_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR,CODIGO_IMPOSTO,CLASSIFICADOS_EXECUCAO_NFF_SAIDA_ID, UTILIZACAO_ID, DEPOSITO_ID, UNIDADE_NEGOCIO_ID) VALUES (?,?,?,?,?,?,?,?,?)",
                 model.getInterfaceId(),
                 model.getItemModel().getId(),
                 model.getQuantidade(),
@@ -102,7 +102,8 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
                 model.getCodigoImpostoModel().getId(),
                 model.getNotaFiscalSaidaModel().getInterfaceId(),
                 model.getUtilizacaoModel().getId(),
-                model.getEstoqueModel().getId());
+                model.getEstoqueModel().getId(),
+                model.getUnidadeNegocioModel().getId());
 
         broker.execute();
 

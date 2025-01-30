@@ -21,6 +21,7 @@ public abstract class NotaFiscalSaidaLinhaABModel implements Serializable {
     private CSTModel cstCOFINSModel;
     private UtilizacaoModel utilizacaoModel;
     private EstoqueModel estoqueModel;
+    private RegraDistribuicaoModel unidadeNegocioModel;
 
     public UtilizacaoModel getUtilizacaoModel() {
         return utilizacaoModel;
@@ -132,6 +133,14 @@ public abstract class NotaFiscalSaidaLinhaABModel implements Serializable {
 
     public void setEstoqueModel(EstoqueModel estoqueModel) {
         this.estoqueModel = estoqueModel;
+    }
+
+    public RegraDistribuicaoModel getUnidadeNegocioModel() {
+        return unidadeNegocioModel;
+    }
+
+    public void setUnidadeNegocioModel(RegraDistribuicaoModel unidadeNegocioModel) {
+        this.unidadeNegocioModel = unidadeNegocioModel;
     }
 
 }
