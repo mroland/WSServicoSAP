@@ -456,16 +456,6 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
         }
 
-        if (TSUtil.isEmpty(model.getBairro()) || (!TSUtil.isEmpty(Utilitarios.tratarString(model.getBairro())) && model.getBairro().length() > 100)) {
-
-            retorno.append(Constantes.OBJETO_OBRIGATORIO_ENDERECO_BAIRRO + Constantes.CAMPO_OBRIGATORIO + "\n");
-
-        } else {
-
-            model.setBairro(model.getBairro().toUpperCase());
-
-        }
-
         if (TSUtil.isEmpty(model.getCidade()) || (!TSUtil.isEmpty(Utilitarios.tratarString(model.getCidade())) && model.getCidade().length() > 100)) {
 
             retorno.append(Constantes.OBJETO_OBRIGATORIO_ENDERECO_CIDADE + Constantes.CAMPO_OBRIGATORIO + "\n");
@@ -522,6 +512,28 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                 }
 
+            }
+
+            if (TSUtil.isEmpty(model.getBairro()) && model.getPais().equals("BR")) {
+
+                retorno.append(Constantes.OBJETO_OBRIGATORIO_ENDERECO_BAIRRO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+            } else {
+
+                if (!TSUtil.isEmpty(model.getBairro())) {
+
+                    if ((!TSUtil.isEmpty(Utilitarios.tratarString(model.getBairro())) && model.getBairro().length() > 100)) {
+
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_ENDERECO_BAIRRO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                    } else {
+
+                        model.setBairro(model.getBairro().toUpperCase());
+
+                    }
+
+                }
+                
             }
 
         }

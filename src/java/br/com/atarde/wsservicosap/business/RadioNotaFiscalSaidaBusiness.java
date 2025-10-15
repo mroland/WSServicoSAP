@@ -1,7 +1,6 @@
 package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.CategoriaDAO;
-import br.com.atarde.wsservicosap.dao.EasyclassNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
 import br.com.atarde.wsservicosap.dao.RadioNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
