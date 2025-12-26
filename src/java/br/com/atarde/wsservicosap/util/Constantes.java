@@ -15,7 +15,7 @@ public class Constantes {
 
     public static final String JNDI_SABWEB = "java:comp/env/jdbc/SapWebHanaDS";
 
-    public static Long EMPRESA = 4L;
+    public static final String OBJETO_EMPRESA_OBRIGATORIO = "Favor inserir objeto EmpresaModel ou empresaModel.id válida(4 produção | 5 homologação).";
 
     public static final String CAMPO_OBRIGATORIO = "Campo Obrigatorio";
     public static final String OBJETO_OBRIGATORIO_CLIENTE = "favor inserir objeto Cliente|ClienteCobranca.";
@@ -113,6 +113,7 @@ public class Constantes {
     public static final String OBJETO_ORIGEM_ATARDEONLINE = "favor informar no atributo id do objeto Origem o valor=5.";
     public static final String OBJETO_ORIGEM_SVG = "favor informar no atributo id do objeto Origem o valor=6.";
     public static final String OBJETO_ORIGEM_RADIO = "favor informar no atributo id do objeto Origem o valor=99.";
+    public static final String OBJETO_FILIAL_RADIO = "favor informar o objeto filialModel.id = 2(RADIO).";
     public static final String OBJETO_OBRIGATORIO_RDJ = "favor informar objeto uRdj para NotaFiscalSaida.";
     public static final String OBJETO_OBRIGATORIO_CONTASRECEBER_VALOR = "favor informar atributo valor para objeto ContasReceberModel.";
     public static final String OBJETO_OBRIGATORIO_DATA_VENCIMENTO = "favor informar atributo dataVencimento.";
@@ -218,5 +219,26 @@ public class Constantes {
 
     public static final String OBJETO_OBRIGATORIO_LINHA_UTILIZACAO = "Favor inserir atributo utilizacao do Objeto DocumentoLinhaAB ou utilizacao.id válido.";
 
+    public static final String OBJETO_OBRIGATORIO_LINHA_PROJETO = "Favor inserir atributo projeto do Objeto DocumentoLinhaAB ou projeto.id válido.";
+
     public static final String OBJETO_NOTAFISCAL_DATA_VENCIMENTO_MENOR_DATA_DOCUMENTO = "Data de vencimento não pode ser inferior a data de documento no Objeto DocumentoAB. ";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS = "A quantidade de parcelas é diferente da condicao de pagamento no SAP.";
+
+    public static final String OBJETO_OBRIGATORIO_CONDICAO_PAGAMENTO_QTD_PARCELAS = "favor requisitar a TI para inserir as parcelas em condicao pagamento no SAP.";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_DATA_VENCIMENTO = "favor inserir atributo notaFiscalSaidaAB.parcelas.dataVencimento com valor superior ou igual a data atual.";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_VALOR = "favor inserir atributo notaFiscalSaidaAB.parcelas.valor.";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_VALOR_PARCELAS = "O valor das parcelas é diferente do valor total da nota.";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL = "Favor inserir atributo filialModel.id do Objeto DocumentoAB válido. ";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_RADIO = "Favor inserir atributo filialModel.id=2 para Objeto Radio. ";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_ATN = "Favor inserir atributo filialModel.id=3(ATN) para origemModel.id = 14. ";
+
+    public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_JORNAL = "Favor inserir atributo filialModel.id=1(JORNAL) quando origemModel.id != 14. ";
+
 }

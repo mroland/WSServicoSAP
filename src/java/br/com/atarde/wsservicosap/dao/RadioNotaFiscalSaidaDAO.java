@@ -3,9 +3,12 @@ package br.com.atarde.wsservicosap.dao;
 import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
+import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaParcelaModel;
 import br.com.topsys.database.TSDataBaseBrokerIf;
 import br.com.topsys.database.factory.TSDataBaseBrokerFactory;
 import br.com.topsys.exception.TSApplicationException;
+import br.com.topsys.util.TSUtil;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -126,6 +129,20 @@ public class RadioNotaFiscalSaidaDAO {
 
         }
 
+        if (!TSUtil.isEmpty(model.getParcelas())) {
+
+            for (ParcelaNotaFiscalSaidaABModel item : model.getParcelas()) {
+
+                RadioNotaFiscalSaidaParcelaModel linha = (RadioNotaFiscalSaidaParcelaModel) item;
+
+                linha.setNotaFiscalSaidaModel(new RadioNotaFiscalSaidaModel("interfaceId", model.getInterfaceId()));
+
+                this.inserirInterface(linha, broker);
+
+            }
+
+        }
+
         broker.endTransaction();
 
     }
@@ -143,7 +160,7 @@ public class RadioNotaFiscalSaidaDAO {
 
         model.setInterfaceId(broker.getSequenceNextValue("radio_nff_saida_linha_id_seq"));
 
-        broker.setSQL("INSERT INTO RADIO_NFF_SAIDA_LINHA (ID, ITEM, QUANTIDADE, VALOR, CODIGO_IMPOSTO, RADIO_NFF_SAIDA_ID, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, U_SECUNDAGEM, DESCRICAO, DEPOSITO_ID, UTILIZACAO_ID, UNIDADE_NEGOCIO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        broker.setSQL("INSERT INTO RADIO_NFF_SAIDA_LINHA (ID, ITEM, QUANTIDADE, VALOR, CODIGO_IMPOSTO, RADIO_NFF_SAIDA_ID, CST_COFINS, CST_ICMS, CST_IPI, CST_PIS, U_SECUNDAGEM, DESCRICAO, DEPOSITO_ID, UTILIZACAO_ID, UNIDADE_NEGOCIO_ID, PROJETO_ID) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 model.getInterfaceId(),
                 model.getItemModel().getId(),
                 model.getQuantidade(),
@@ -158,7 +175,8 @@ public class RadioNotaFiscalSaidaDAO {
                 model.getDescricao(),
                 model.getEstoqueModel().getId(),
                 model.getUtilizacaoModel().getId(),
-                model.getUnidadeNegocioModel().getId());
+                model.getUnidadeNegocioModel().getId(),
+                TSUtil.isEmpty(model.getProjetoModel()) ? null : model.getProjetoModel().getId());
 
         broker.execute();
 
@@ -172,6 +190,22 @@ public class RadioNotaFiscalSaidaDAO {
         broker.setSQL("radionotafiscalsaidadao.pesquisar", model.getIdExterno(), model.getOrigemModel().getId());
 
         return broker.getCollectionBean(RadioNotaFiscalSaidaModel.class, "id", "idExterno", "origemModel.id", "statusModel.id", "statusModel.descricao", "mensagemErroImportacao", "dataExportacao", "dataImportacao");
+
+    }
+
+    private RadioNotaFiscalSaidaParcelaModel inserirInterface(RadioNotaFiscalSaidaParcelaModel model, TSDataBaseBrokerIf broker) throws TSApplicationException {
+
+        model.setInterfaceId(broker.getSequenceNextValue("easyclass_nff_saida_parcelas_id_seq"));
+
+        broker.setSQL("INSERT INTO RADIO_NFF_SAIDA_PARCELAS(ID, NOTAFISCALSAIDA_ID, DATA_VENCIMENTO, VALOR) VALUES(?,?,?,?)",
+                model.getInterfaceId(),
+                model.getNotaFiscalSaidaModel().getInterfaceId(),
+                model.getDataVencimento(),
+                model.getValor());
+
+        broker.execute();
+
+        return model;
 
     }
 }

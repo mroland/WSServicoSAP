@@ -26,7 +26,7 @@ public class FilialDAO {
 
         TSDataBaseBrokerIf broker = TSDataBaseBrokerFactory.getDataBaseBrokerIf(model.getEmpresa().getJndi());
 
-        broker.setSQL("SELECT OBPL.\"BPLId\" id, OBPL.\"BPLName\" descricao, OBPL.\"MainBPL\" as flag_principal, CASE OBPL.\"Disabled\" WHEN 'N' THEN TRUE ELSE FALSE END FROM " + model.getEmpresa().getDbInstancia() + ".OBPL WHERE OBPL.\"BPLId\" = ? ");
+        broker.setSQL("SELECT OBPL.\"BPLId\" id, OBPL.\"BPLName\" descricao, OBPL.\"MainBPL\" as flag_principal, CASE OBPL.\"Disabled\" WHEN 'N' THEN TRUE ELSE FALSE END FROM " + model.getEmpresa().getDbInstancia() + ".OBPL WHERE OBPL.\"BPLId\" = ? ", model.getId());
 
         return (FilialModel) broker.getObjectBean(FilialModel.class, "id", "descricao", "flagPrincipal", "flagAtivo");
 

@@ -18,7 +18,7 @@ public class NotaFiscalSaidaABModel extends DocumentoABModel implements Serializ
     private String uEnderecoEntrega;
     private SequenciaModel sequenciaModel;
     private List<NotaFiscalSaidaLinhaABModel> notaFiscalSaidaLinhaModelList;
-    private List<ParcelaNotaFiscalSaidaModel> parcelaNotaFiscalSaidaModelList;
+    private List<ParcelaNotaFiscalSaidaABModel> parcelas;
     private ParcelaNotaFiscalSaidaModel parcelaNotaFiscalSaidaModel;
     private List<DespesaAdicionalModel> despesaAdicionalModelList;
     private BigDecimal percentualDesconto;
@@ -95,12 +95,12 @@ public class NotaFiscalSaidaABModel extends DocumentoABModel implements Serializ
         this.sequenciaModel = sequenciaModel;
     }
 
-    public List<ParcelaNotaFiscalSaidaModel> getParcelaNotaFiscalSaidaModelList() {
-        return parcelaNotaFiscalSaidaModelList;
+    public List<ParcelaNotaFiscalSaidaABModel> getParcelas() {
+        return parcelas;
     }
 
-    public void setParcelaNotaFiscalSaidaModelList(List<ParcelaNotaFiscalSaidaModel> parcelaNotaFiscalSaidaModelList) {
-        this.parcelaNotaFiscalSaidaModelList = parcelaNotaFiscalSaidaModelList;
+    public void setParcelas(List<ParcelaNotaFiscalSaidaABModel> parcelas) {
+        this.parcelas = parcelas;
     }
 
     public ParcelaNotaFiscalSaidaModel getParcelaNotaFiscalSaidaModel() {

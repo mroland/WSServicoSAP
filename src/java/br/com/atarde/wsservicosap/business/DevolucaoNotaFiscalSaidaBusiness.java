@@ -9,6 +9,7 @@ import br.com.atarde.wsservicosap.dao2.back.DevolucaoNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.model.CancelaContasReceberModel;
 import br.com.atarde.wsservicosap.model.ContasReceberModel;
 import br.com.atarde.wsservicosap.model.DevolucaoNotaFiscalSaidaModel;
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
 import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.util.Constantes;
@@ -35,15 +36,19 @@ public class DevolucaoNotaFiscalSaidaBusiness {
 
             try {
 
-                model.getNotaFiscalSaidaModel().setParcelaNotaFiscalSaidaModelList(new ParcelaNotaFiscalSaidaBusiness().pesquisarPorNotaFiscalSaida(new ParcelaNotaFiscalSaidaModel(model.getNotaFiscalSaidaModel())));
+                model.getNotaFiscalSaidaModel().setParcelas(new ParcelaNotaFiscalSaidaBusiness().pesquisarPorNotaFiscalSaida(new ParcelaNotaFiscalSaidaModel(model.getNotaFiscalSaidaModel())));
 
-                for (ParcelaNotaFiscalSaidaModel parcela : model.getNotaFiscalSaidaModel().getParcelaNotaFiscalSaidaModelList()) {
+                for (ParcelaNotaFiscalSaidaABModel item : model.getNotaFiscalSaidaModel().getParcelas()) {
+                    
+                    ParcelaNotaFiscalSaidaModel parcela = (ParcelaNotaFiscalSaidaModel) item;
 
                     parcela.setContasReceberModelList(new ContasReceberBusiness().pesquisarPorParcelaNotaFiscalSaida(new ContasReceberModel(parcela)));
 
                 }
 
-                for (ParcelaNotaFiscalSaidaModel parcela : model.getNotaFiscalSaidaModel().getParcelaNotaFiscalSaidaModelList()) {
+                for (ParcelaNotaFiscalSaidaABModel item : model.getNotaFiscalSaidaModel().getParcelas()) {
+                    
+                    ParcelaNotaFiscalSaidaModel parcela = (ParcelaNotaFiscalSaidaModel) item;
 
                     if (!TSUtil.isEmpty(parcela.getContasReceberModelList())) {
 

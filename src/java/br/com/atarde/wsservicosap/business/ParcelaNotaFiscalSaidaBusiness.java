@@ -7,6 +7,7 @@ package br.com.atarde.wsservicosap.business;
 import br.com.atarde.wsservicosap.dao.SapNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao2.back.ParcelaNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.model.ContasReceberModel;
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
 import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.SapNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.util.Constantes;
@@ -186,7 +187,7 @@ public class ParcelaNotaFiscalSaidaBusiness {
 
     }
 
-    public List<ParcelaNotaFiscalSaidaModel> pesquisarPorNotaFiscalSaida(ParcelaNotaFiscalSaidaModel model) {
+    public List<ParcelaNotaFiscalSaidaABModel> pesquisarPorNotaFiscalSaida(ParcelaNotaFiscalSaidaModel model) {
 
         return new ParcelaNotaFiscalSaidaDAO().pesquisarPorNotaFiscalSaida(model);
     }

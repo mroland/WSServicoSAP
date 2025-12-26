@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 @SuppressWarnings("serial")
-public class ClassificadosContratoNotaFiscalSaidaModel extends NotaFiscalSaidaABModel{
+public class ClassificadosContratoNotaFiscalSaidaModel extends NotaFiscalSaidaABModel {
 
     private ParceiroNegocioModel clienteModel;
     private BigDecimal uComissaoAgencia;
@@ -13,7 +13,21 @@ public class ClassificadosContratoNotaFiscalSaidaModel extends NotaFiscalSaidaAB
     private String uTituloPublicacao;
     private String uNumeroPI;
     private String uPostoId;
-    private Date uDataPublicacaoInicial;    
+    private Date uDataPublicacaoInicial;
+
+    public ClassificadosContratoNotaFiscalSaidaModel() {
+
+    }
+
+    public ClassificadosContratoNotaFiscalSaidaModel(String atributo, Long interfaceId) {
+
+        if ("interfaceId".equals(atributo)) {
+
+            this.setInterfaceId(interfaceId);
+
+        }
+
+    }
 
     public BigDecimal getUComissaoAgencia() {
         return uComissaoAgencia;
@@ -78,7 +92,5 @@ public class ClassificadosContratoNotaFiscalSaidaModel extends NotaFiscalSaidaAB
     public void setUDataPublicacaoInicial(Date uDataPublicacaoInicial) {
         this.uDataPublicacaoInicial = uDataPublicacaoInicial;
     }
-    
-    
-    
+
 }

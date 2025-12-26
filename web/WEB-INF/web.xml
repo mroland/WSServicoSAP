@@ -57,5 +57,23 @@
         <servlet-name>SaidaMercadoriaWebService</servlet-name>
         <url-pattern>/SaidaMercadoriaWebService</url-pattern>
     </servlet-mapping>
+    
+    <resource-ref>
+        <res-ref-name>jdbc/SapWebHanaDS</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+    
+    <resource-ref>
+        <res-ref-name>jdbc/ServicoSapHanaDS</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+    
+    <resource-ref>
+        <res-ref-name>jdbc/SAPHanaDS</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>    
 
 </web-app>

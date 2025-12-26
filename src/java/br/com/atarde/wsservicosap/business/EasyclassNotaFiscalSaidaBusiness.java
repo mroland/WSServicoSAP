@@ -3,14 +3,15 @@ package br.com.atarde.wsservicosap.business;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao.EasyclassNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
+import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.CSTModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
-import br.com.atarde.wsservicosap.model.FilialModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.ProjetoModel;
 import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
@@ -63,18 +64,15 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
 
                 }
 
-                this.nota.setFilialModel(new FilialModel());
+                if (!TSUtil.isEmpty(this.nota.getOrigemModel()) && !TSUtil.isEmpty(this.nota.getOrigemModel().getId()) && this.nota.getOrigemModel().getId().equals(14L) && !TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(3)) { //ATN
 
-                this.nota.getFilialModel().setEmpresa(this.nota.getEmpresaModel());
+                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_ATN + "\n");
 
-                //this.nota.setFilialModel(new FilialDAO().obterInterface(this.nota.getFilialModel()));
-                if (this.nota.getOrigemModel().getId().equals(14L)) { //ATN
+                }
 
-                    this.nota.getFilialModel().setId(3);
+                if (!TSUtil.isEmpty(this.nota.getOrigemModel()) && !TSUtil.isEmpty(this.nota.getOrigemModel().getId()) && !this.nota.getOrigemModel().getId().equals(14L) && !TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(1)) { //JORNAL
 
-                } else {
-
-                    this.nota.getFilialModel().setId(1);
+                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_JORNAL + "\n");
 
                 }
 
@@ -219,6 +217,12 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                         if (TSUtil.isEmpty(linha.getuTotalCmXCol()) || (linha.getuTotalCmXCol().equals(BigDecimal.ZERO))) {
 
                             retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_U_TOTAL_CMXCOL + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                        }
+
+                        if ((!TSUtil.isEmpty(linha.getProjetoModel()) && !TSUtil.isEmpty(Utilitarios.tratarString(linha.getProjetoModel().getId())) && TSUtil.isEmpty(new ProjetoDAO().obter(new ProjetoModel(linha.getProjetoModel().getId(), linha.getEmpresaModel()))))) {
+
+                            retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_PROJETO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                         }
 

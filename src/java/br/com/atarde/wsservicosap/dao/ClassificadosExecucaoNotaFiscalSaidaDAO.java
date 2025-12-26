@@ -2,10 +2,13 @@ package br.com.atarde.wsservicosap.dao;
 
 import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaModel;
+import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaParcelaModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
 import br.com.topsys.database.TSDataBaseBrokerIf;
 import br.com.topsys.database.factory.TSDataBaseBrokerFactory;
 import br.com.topsys.exception.TSApplicationException;
+import br.com.topsys.util.TSUtil;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -86,6 +89,20 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
 
         }
 
+        if (!TSUtil.isEmpty(model.getParcelas())) {
+
+            for (ParcelaNotaFiscalSaidaABModel item : model.getParcelas()) {
+
+                ClassificadosExecucaoNotaFiscalSaidaParcelaModel linha = (ClassificadosExecucaoNotaFiscalSaidaParcelaModel) item;
+
+                linha.setNotaFiscalSaidaModel(new ClassificadosExecucaoNotaFiscalSaidaModel("interfaceId", model.getInterfaceId()));
+
+                this.inserirInterface(linha, broker);
+
+            }
+
+        }
+
         broker.endTransaction();
 
     }
@@ -94,7 +111,7 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
 
         model.setInterfaceId(broker.getSequenceNextValue("classificados_execucao_nff_saida_linha_id_seq"));
 
-        broker.setSQL("INSERT INTO CLASSIFICADOS_EXECUCAO_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR,CODIGO_IMPOSTO,CLASSIFICADOS_EXECUCAO_NFF_SAIDA_ID, UTILIZACAO_ID, DEPOSITO_ID, UNIDADE_NEGOCIO_ID) VALUES (?,?,?,?,?,?,?,?,?)",
+        broker.setSQL("INSERT INTO CLASSIFICADOS_EXECUCAO_NFF_SAIDA_LINHA (ID, ITEM,QUANTIDADE,VALOR,CODIGO_IMPOSTO,CLASSIFICADOS_EXECUCAO_NFF_SAIDA_ID, UTILIZACAO_ID, DEPOSITO_ID, UNIDADE_NEGOCIO_ID, PROJETO_ID) VALUES (?,?,?,?,?,?,?,?,?,?)",
                 model.getInterfaceId(),
                 model.getItemModel().getId(),
                 model.getQuantidade(),
@@ -103,7 +120,8 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
                 model.getNotaFiscalSaidaModel().getInterfaceId(),
                 model.getUtilizacaoModel().getId(),
                 model.getEstoqueModel().getId(),
-                model.getUnidadeNegocioModel().getId());
+                model.getUnidadeNegocioModel().getId(),
+                TSUtil.isEmpty(model.getProjetoModel()) ? null : model.getProjetoModel().getId());
 
         broker.execute();
 
@@ -126,6 +144,22 @@ public class ClassificadosExecucaoNotaFiscalSaidaDAO {
         broker.setPropertySQL("easyclassnotafiscalsaidadao.pesquisar", model.getIdExterno(), model.getOrigemModel().getId());
 
         return broker.getCollectionBean(ClassificadosExecucaoNotaFiscalSaidaModel.class, "id", "idExterno", "origemModel.id", "statusModel.id", "statusModel.descricao", "mensagemErroImportacao", "dataExportacao", "dataImportacao");
+
+    }
+
+    private ClassificadosExecucaoNotaFiscalSaidaParcelaModel inserirInterface(ClassificadosExecucaoNotaFiscalSaidaParcelaModel model, TSDataBaseBrokerIf broker) throws TSApplicationException {
+
+        model.setInterfaceId(broker.getSequenceNextValue("classificados_execucao_nff_saida_parcelas_id_seq"));
+
+        broker.setSQL("INSERT INTO CLASSIFICADOS_EXECUCAO_NFF_SAIDA_PARCELAS(ID, NOTAFISCALSAIDA_ID, DATA_VENCIMENTO, VALOR) VALUES(?,?,?,?)",
+                model.getInterfaceId(),
+                model.getNotaFiscalSaidaModel().getInterfaceId(),
+                model.getDataVencimento(),
+                model.getValor());
+
+        broker.execute();
+
+        return model;
 
     }
 }

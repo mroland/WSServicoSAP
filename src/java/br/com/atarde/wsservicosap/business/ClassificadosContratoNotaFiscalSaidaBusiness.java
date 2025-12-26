@@ -2,14 +2,15 @@ package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.ClassificadosContratoNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
+import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.ClassificadosContratoNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.ClassificadosContratoNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
-import br.com.atarde.wsservicosap.model.FilialModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.ProjetoModel;
 import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
@@ -62,21 +63,22 @@ public class ClassificadosContratoNotaFiscalSaidaBusiness extends NotaFiscalSaid
 
                 }
 
-                this.nota.setFilialModel(new FilialModel());
-
+                //  this.nota.setFilialModel(new FilialModel());
                 if (this.nota.getOrigemModel().getId() != 8 && this.nota.getOrigemModel().getId() != 14) {
 
                     retorno.append(Constantes.OBJETO_ORIGEM_CLASSIFICADOS + "\n");
 
                 } else {
 
-                    if (this.nota.getOrigemModel().getId().equals(14L)) { //ATN
+                    if (this.nota.getOrigemModel().getId().equals(14L) && !TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(3)) { //ATN
 
-                        this.nota.getFilialModel().setId(3);
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_ATN + "\n");
 
-                    } else {
+                    }
 
-                        this.nota.getFilialModel().setId(1);
+                    if (this.nota.getOrigemModel().getId().equals(8L) && !TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(1)) { //JORNAL
+
+                        retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_JORNAL + "\n");
 
                     }
 
@@ -184,6 +186,12 @@ public class ClassificadosContratoNotaFiscalSaidaBusiness extends NotaFiscalSaid
                         if (TSUtil.isEmpty(linha.getUnidadeNegocioModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getId()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel().getId()) || (!TSUtil.isEmpty(Utilitarios.tratarString(linha.getUnidadeNegocioModel().getId())) && TSUtil.isEmpty(new RegraDistribuicaoDAO().obter(new RegraDistribuicaoModel(linha.getUnidadeNegocioModel().getId(), linha.getEmpresaModel(), linha.getUnidadeNegocioModel().getDimensaoModel()))))) {
 
                             retorno.append(Constantes.OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO_UNIDADE_NEGOCIO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                        }
+
+                        if ((!TSUtil.isEmpty(linha.getProjetoModel()) && !TSUtil.isEmpty(Utilitarios.tratarString(linha.getProjetoModel().getId())) && TSUtil.isEmpty(new ProjetoDAO().obter(new ProjetoModel(linha.getProjetoModel().getId(), linha.getEmpresaModel()))))) {
+
+                            retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_PROJETO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                         }
 

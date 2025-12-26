@@ -2,6 +2,7 @@ package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.CategoriaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
+import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao.RadioNotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
@@ -9,10 +10,10 @@ import br.com.atarde.wsservicosap.model.CSTModel;
 import br.com.atarde.wsservicosap.model.CategoriaModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
-import br.com.atarde.wsservicosap.model.FilialModel;
 import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
+import br.com.atarde.wsservicosap.model.ProjetoModel;
 import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
@@ -64,10 +65,16 @@ public class RadioNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                     return retorno.toString();
 
                 }
+                
+                if(!TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(2)){
+                    
+                    retorno.append(Constantes.OBJETO_FILIAL_RADIO + "\n");
+                    
+                }
 
-                this.nota.setFilialModel(new FilialModel());
+               // this.nota.setFilialModel(new FilialModel());
 
-                this.nota.getFilialModel().setId(2);
+               // this.nota.getFilialModel().setId(2);
 
                 if (!TSUtil.isEmpty(this.nota.getClienteModel())) {
 
@@ -246,6 +253,12 @@ public class RadioNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                         if (TSUtil.isEmpty(linha.getUnidadeNegocioModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getId()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel()) || TSUtil.isEmpty(linha.getUnidadeNegocioModel().getDimensaoModel().getId()) || (!TSUtil.isEmpty(Utilitarios.tratarString(linha.getUnidadeNegocioModel().getId())) && TSUtil.isEmpty(new RegraDistribuicaoDAO().obter(new RegraDistribuicaoModel(linha.getUnidadeNegocioModel().getId(), linha.getEmpresaModel(), linha.getUnidadeNegocioModel().getDimensaoModel()))))) {
 
                             retorno.append(Constantes.OBJETO_OBRIGATORIO_REGRA_DISTRIBUICAO_UNIDADE_NEGOCIO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                        }
+
+                        if ((!TSUtil.isEmpty(linha.getProjetoModel()) && !TSUtil.isEmpty(Utilitarios.tratarString(linha.getProjetoModel().getId())) && TSUtil.isEmpty(new ProjetoDAO().obter(new ProjetoModel(linha.getProjetoModel().getId(), linha.getEmpresaModel()))))) {
+
+                            retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_PROJETO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                         }
 

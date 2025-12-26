@@ -5,6 +5,7 @@
 
 package br.com.atarde.wsservicosap.dao2.back;
 
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
 import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaModel;
 import br.com.topsys.database.TSDataBaseBrokerIf;
 import br.com.topsys.database.factory.TSDataBaseBrokerFactory;
@@ -91,7 +92,7 @@ public class ParcelaNotaFiscalSaidaDAO {
     }
 
     @SuppressWarnings("unchecked")
-    public List<ParcelaNotaFiscalSaidaModel> pesquisarPorNotaFiscalSaida(ParcelaNotaFiscalSaidaModel model) {
+    public List<ParcelaNotaFiscalSaidaABModel> pesquisarPorNotaFiscalSaida(ParcelaNotaFiscalSaidaModel model) {
 
         TSDataBaseBrokerIf broker = TSDataBaseBrokerFactory.getDataBaseBrokerIf();
 

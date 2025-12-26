@@ -4,24 +4,15 @@
  */
 package br.com.atarde.wsservicosap.model;
 
-import java.io.Serializable;
-import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
  *
- * @author mroland
+ * @author mrolandss
  */
-public class ParcelaNotaFiscalSaidaModel implements Serializable {
+public class ParcelaNotaFiscalSaidaModel extends ParcelaNotaFiscalSaidaABModel{
 
-    private Long id;
-    private Integer numero;
     private NotaFiscalSaidaABModel notaFiscalSaidaModel;
-    private Date dataVencimento;
-    private BigDecimal valorAberto;
-    private BigDecimal valorPago;
-    private BigDecimal valorTotal;
     private ContasReceberModel contasReceberModel;
     private List<ContasReceberModel> contasReceberModelList;
 
@@ -38,22 +29,6 @@ public class ParcelaNotaFiscalSaidaModel implements Serializable {
         this.notaFiscalSaidaModel = notaFiscalSaidaModel;
     }
 
-    public Date getDataVencimento() {
-        return dataVencimento;
-    }
-
-    public void setDataVencimento(Date dataVencimento) {
-        this.dataVencimento = dataVencimento;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public NotaFiscalSaidaABModel getNotaFiscalSaidaModel() {
         return notaFiscalSaidaModel;
     }
@@ -61,39 +36,7 @@ public class ParcelaNotaFiscalSaidaModel implements Serializable {
     public void setNotaFiscalSaidaModel(NotaFiscalSaidaABModel notaFiscalSaidaModel) {
         this.notaFiscalSaidaModel = notaFiscalSaidaModel;
     }
-
-    public BigDecimal getValorAberto() {
-        return valorAberto;
-    }
-
-    public void setValorAberto(BigDecimal valorAberto) {
-        this.valorAberto = valorAberto;
-    }
-
-    public BigDecimal getValorPago() {
-        return valorPago;
-    }
-
-    public void setValorPago(BigDecimal valorPago) {
-        this.valorPago = valorPago;
-    }
-
-    public BigDecimal getValorTotal() {
-        return valorTotal;
-    }
-
-    public void setValorTotal(BigDecimal valorTotal) {
-        this.valorTotal = valorTotal;
-    }
-
-    public Integer getNumero() {
-        return numero;
-    }
-
-    public void setNumero(Integer numero) {
-        this.numero = numero;
-    }
-
+    
     public ContasReceberModel getContasReceberModel() {
         return contasReceberModel;
     }

@@ -48,7 +48,7 @@ import javax.xml.ws.BindingType;
  * @author mroland
  */
 @WebService()
-@BindingType(value="http://java.sun.com/xml/ns/jaxws/2003/05/soap/bindings/HTTP/")
+@BindingType(value = "http://java.sun.com/xml/ns/jaxws/2003/05/soap/bindings/HTTP/")
 public class NotaFiscalSaidaWebService {
 
     private String retorno;
@@ -62,14 +62,14 @@ public class NotaFiscalSaidaWebService {
         return new PrincipalBusiness().inserirEasyclassNotaFiscalSaida(NotaFiscal);
 
     }
-       
+
     @WebMethod(operationName = "inserirClassificadosNotaFiscalSaida")
     public String inserirClassificadosNotaFiscalSaida(@WebParam(name = "NotaFiscal") final NotaFiscalSaidaABModel NotaFiscal) {
 
         return new PrincipalBusiness().inserirClassificadosNotaFiscalSaida(NotaFiscal);
 
-    }    
-    
+    }
+
     /**
      * Operação de serviço web
      */
@@ -78,7 +78,7 @@ public class NotaFiscalSaidaWebService {
 
         return new PrincipalBusiness().inserirCobrancaNotaFiscalSaida(NotaFiscal);
 
-    }    
+    }
 
     @WebMethod(operationName = "inserirVendaAvulsaNotaFiscalSaida")
     public String inserirVendaAvulsaNotaFiscalSaida(@WebParam(name = "NotaFiscal") final VendaAvulsaNotaFiscalSaidaModel NotaFiscal) {
@@ -114,13 +114,13 @@ public class NotaFiscalSaidaWebService {
         return new PrincipalBusiness().inserirSvgNotaFiscalSaida(NotaFiscal);
 
     }
-    
+
     @WebMethod(operationName = "inserirRadioNotaFiscalSaida")
     public String inserirRadioNotaFiscalSaida(@WebParam(name = "NotaFiscal1") final RadioNotaFiscalSaidaModel NotaFiscal) {
 
         return new PrincipalBusiness().inserirRadioNotaFiscalSaida(NotaFiscal);
 
-    }       
+    }
 
     @WebMethod(operationName = "pesquisarNotaFiscalSaidaInterface")
     public List<NotaFiscalSaidaABModel> pesquisarNotaFiscalSaidaInterface(@WebParam(name = "nota") NotaFiscalSaidaABModel model) {
@@ -138,8 +138,6 @@ public class NotaFiscalSaidaWebService {
         }
 
         return null;
-
-
 
     }
 
@@ -167,7 +165,7 @@ public class NotaFiscalSaidaWebService {
      */
     @WebMethod(operationName = "metodo1")
     @Oneway
-    public void metodo1(@WebParam(name = "parameter") AssinaturaNotaFiscalSaidaLinhaModel parameter, @WebParam(name = "parameter1") AtolNotaFiscalSaidaLinhaModel parameter1, @WebParam(name = "parameter2") CFOPModel parameter2, @WebParam(name = "parameter3") CSTModel parameter3, @WebParam(name = "parameter4") EasyclassNotaFiscalSaidaLinhaModel parameter4, @WebParam(name = "parameter5") FotografiaNotaFiscalSaidaLinhaModel parameter5, @WebParam(name = "parameter6") SvgNotaFiscalSaidaLinhaModel parameter6, @WebParam(name = "parameter7") VendaAvulsaNotaFiscalSaidaLinhaModel parameter7, @WebParam(name = "parameter8") HistoricoAssinaturaNotaFiscalSaidaModel parameter8, @WebParam(name = "parameter9") HistoricoVendaAvulsaNotaFiscalSaidaModel parameter9, @WebParam(name = "parameter10") HistoricoEasyclassNotaFiscalSaidaModel parameter10, @WebParam(name = "parameter11") HistoricoAtolNotaFiscalSaidaModel parameter11, @WebParam(name = "parameter12") HistoricoFotografiaNotaFiscalSaidaModel parameter12, @WebParam(name = "parameter13") HistoricoSvgNotaFiscalSaidaModel parameter13,@WebParam(name = "parameter14") CobrancaNotaFiscalSaidaLinhaModel parameter14, @WebParam(name = "parameter15") ClassificadosContratoNotaFiscalSaidaModel parameter15,@WebParam(name = "parameter16") ClassificadosContratoNotaFiscalSaidaLinhaModel parameter16,@WebParam(name = "parameter17") ClassificadosExecucaoNotaFiscalSaidaModel parameter17,@WebParam(name = "parameter18") ClassificadosExecucaoNotaFiscalSaidaLinhaModel parameter18,@WebParam(name = "parameter19") RadioNotaFiscalSaidaLinhaModel parameter19) {
+    public void metodo1(@WebParam(name = "parameter") AssinaturaNotaFiscalSaidaLinhaModel parameter, @WebParam(name = "parameter1") AtolNotaFiscalSaidaLinhaModel parameter1, @WebParam(name = "parameter2") CFOPModel parameter2, @WebParam(name = "parameter3") CSTModel parameter3, @WebParam(name = "parameter4") EasyclassNotaFiscalSaidaLinhaModel parameter4, @WebParam(name = "parameter5") FotografiaNotaFiscalSaidaLinhaModel parameter5, @WebParam(name = "parameter6") SvgNotaFiscalSaidaLinhaModel parameter6, @WebParam(name = "parameter7") VendaAvulsaNotaFiscalSaidaLinhaModel parameter7, @WebParam(name = "parameter8") HistoricoAssinaturaNotaFiscalSaidaModel parameter8, @WebParam(name = "parameter9") HistoricoVendaAvulsaNotaFiscalSaidaModel parameter9, @WebParam(name = "parameter10") HistoricoEasyclassNotaFiscalSaidaModel parameter10, @WebParam(name = "parameter11") HistoricoAtolNotaFiscalSaidaModel parameter11, @WebParam(name = "parameter12") HistoricoFotografiaNotaFiscalSaidaModel parameter12, @WebParam(name = "parameter13") HistoricoSvgNotaFiscalSaidaModel parameter13, @WebParam(name = "parameter14") CobrancaNotaFiscalSaidaLinhaModel parameter14, @WebParam(name = "parameter15") ClassificadosContratoNotaFiscalSaidaModel parameter15, @WebParam(name = "parameter16") ClassificadosContratoNotaFiscalSaidaLinhaModel parameter16, @WebParam(name = "parameter17") ClassificadosExecucaoNotaFiscalSaidaModel parameter17, @WebParam(name = "parameter18") ClassificadosExecucaoNotaFiscalSaidaLinhaModel parameter18, @WebParam(name = "parameter19") RadioNotaFiscalSaidaLinhaModel parameter19) {
     }
 
     /**
@@ -198,6 +196,34 @@ public class NotaFiscalSaidaWebService {
     public String retorno() {
 
         return this.retorno;
+
+    }
+
+    @WebMethod(operationName = "obterEasyclassParcela")
+    public List<br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaParcelaModel> obterEasyclassParcela() {
+
+        return null;
+
+    }
+
+    @WebMethod(operationName = "obterRadioParcela")
+    public List<br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaParcelaModel> obterRadioParcela() {
+
+        return null;
+
+    }
+
+    @WebMethod(operationName = "obterClassificadosContratoParcela")
+    public List<br.com.atarde.wsservicosap.model.ClassificadosContratoNotaFiscalSaidaParcelaModel> obterClassificadosContratoParcela() {
+
+        return null;
+
+    }
+    
+        @WebMethod(operationName = "obterClassificadosExecucaoParcela")
+    public List<br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaParcelaModel> obterClassificadosExecucaoParcela() {
+
+        return null;
 
     }
 }

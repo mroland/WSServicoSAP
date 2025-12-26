@@ -4,9 +4,9 @@
  */
 package br.com.atarde.wsservicosap.business;
 
+import br.com.atarde.wsservicosap.dao.FilialDAO;
 import br.com.atarde.wsservicosap.dao2.back.EmpresaDAO;
 import br.com.atarde.wsservicosap.model.DocumentoABModel;
-import br.com.atarde.wsservicosap.model.EmpresaModel;
 import br.com.atarde.wsservicosap.util.Constantes;
 import br.com.topsys.exception.TSApplicationException;
 import br.com.topsys.util.TSUtil;
@@ -115,9 +115,22 @@ public abstract class DocumentoABBusiness {
 
             retorno.append(Constantes.OBJETO_OBRIGATORIO_ORIGEM + Constantes.CAMPO_OBRIGATORIO + "\n");
 
+        }
+
+        if (TSUtil.isEmpty(model.getEmpresaModel()) || (TSUtil.isEmpty(new EmpresaDAO().obter(model.getEmpresaModel())))) {
+
+            retorno.append(Constantes.OBJETO_EMPRESA_OBRIGATORIO);
+
         } else {
 
-            model.setEmpresaModel(new EmpresaDAO().obter(new EmpresaModel(Constantes.EMPRESA)));
+            // model.setEmpresaModel(new EmpresaDAO().obter(new EmpresaModel(Constantes.EMPRESA)));
+            model.setEmpresaModel(new EmpresaDAO().obter(model.getEmpresaModel()));
+
+        }
+
+        if (TSUtil.isEmpty(retorno.toString())) {
+
+            retorno.append(this.validarFilial(model));
 
         }
 
@@ -179,6 +192,30 @@ public abstract class DocumentoABBusiness {
 
     protected void setDocumento(DocumentoABModel documento) {
         this.documento = documento;
+    }
+
+    public String validarFilial(DocumentoABModel model) {
+
+        StringBuilder retorno = new StringBuilder();
+
+        if (TSUtil.isEmpty(model.getFilialModel()) || TSUtil.isEmpty(model.getFilialModel().getId())) {
+
+            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+        } else {
+
+            model.getFilialModel().setEmpresa(model.getEmpresaModel());
+
+            if (TSUtil.isEmpty(new FilialDAO().obter(model.getFilialModel()))) {
+
+                retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+            }
+
+        }
+
+        return retorno.toString();
+
     }
 
 }

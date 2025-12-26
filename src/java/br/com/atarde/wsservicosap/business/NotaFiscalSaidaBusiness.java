@@ -33,6 +33,7 @@ import br.com.atarde.wsservicosap.model.NotaFiscalSaidaABModel;
 import br.com.atarde.wsservicosap.model.PaisModel;
 import br.com.atarde.wsservicosap.model.ParceiroNegocioEnderecoModel;
 import br.com.atarde.wsservicosap.model.ParceiroNegocioModel;
+import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
 import br.com.atarde.wsservicosap.model.SequenciaModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
 import br.com.atarde.wsservicosap.model.VendedorModel;
@@ -41,6 +42,7 @@ import br.com.atarde.wsservicosap.util.Utilitarios;
 import br.com.topsys.exception.TSApplicationException;
 import br.com.topsys.util.TSUtil;
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -66,23 +68,27 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
         retorno.append(super.validarGlobal(model));
 
-        if (!TSUtil.isEmpty(model.getClienteCobrancaModel())) {
+        if (TSUtil.isEmpty(retorno.toString())) {
 
-            model.getClienteCobrancaModel().setEmpresaModel(model.getEmpresaModel());
+            if (!TSUtil.isEmpty(model.getClienteCobrancaModel())) {
+
+                model.getClienteCobrancaModel().setEmpresaModel(model.getEmpresaModel());
+
+            }
+
+            if (!TSUtil.isEmpty(model.getVendedorModel())) {
+
+                model.getVendedorModel().setEmpresaModel(model.getEmpresaModel());
+
+            }
+
+            retorno.append(this.validaCliente(model.getClienteCobrancaModel()));
+
+            retorno.append(this.validaVendedor(model.getVendedorModel()));
+
+            retorno.append(this.validaNFF(model));
 
         }
-
-        if (!TSUtil.isEmpty(model.getVendedorModel())) {
-
-            model.getVendedorModel().setEmpresaModel(model.getEmpresaModel());
-
-        }
-
-        retorno.append(this.validaCliente(model.getClienteCobrancaModel()));
-
-        retorno.append(this.validaVendedor(model.getVendedorModel()));
-
-        retorno.append(this.validaNFF(model));
 
         return retorno.toString();
 
@@ -533,7 +539,7 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
                     }
 
                 }
-                
+
             }
 
         }
@@ -622,6 +628,57 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
                             if (TSUtil.isEmpty(cond)) {
 
                                 retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCAL_CONDICAO_PAGAMENTO_DATA_VENCIMENTO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                            } else {
+
+                                if (!TSUtil.isEmpty(model.getParcelas())) {
+
+                                    if (TSUtil.isEmpty(cond.getQuantidadeParcelas())) {
+
+                                        model.setParcelas(null);
+
+                                    } else {
+
+                                        if (model.getParcelas().size() != cond.getQuantidadeParcelas()) {
+
+                                            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                                        } else {
+
+                                            BigDecimal valor = BigDecimal.ZERO;
+
+                                            for (ParcelaNotaFiscalSaidaABModel p : model.getParcelas()) {
+
+                                                if (TSUtil.isEmpty(p.getDataVencimento()) || (!TSUtil.isEmpty(model.getDataVencimento()) && model.getDataVencimento().before(new Date()))) {
+
+                                                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_DATA_VENCIMENTO + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                                                }
+
+                                                if (TSUtil.isEmpty(p.getValor()) /*|| (!TSUtil.isEmpty(p.getValor()) && p.getValor().compareTo(BigDecimal.ZERO) <= 0)*/) {
+
+                                                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_VALOR + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                                                } else {
+
+                                                    valor = valor.add(p.getValor());
+
+                                                }
+
+                                            }
+
+                                            /*
+                                    if (model.getValor().setScale(2, RoundingMode.HALF_UP).compareTo(valor.setScale(2, RoundingMode.HALF_UP)) != 0) {
+
+                                            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_VALOR_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
+
+                                    }
+                                             */
+                                        }
+
+                                    }
+
+                                }
 
                             }
 
