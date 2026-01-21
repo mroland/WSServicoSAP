@@ -633,17 +633,17 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                                 if (!TSUtil.isEmpty(model.getParcelas())) {
 
-                                    if (TSUtil.isEmpty(cond.getQuantidadeParcelas())) {
+                                  //  if (TSUtil.isEmpty(cond.getQuantidadeParcelas())) {
 
-                                        model.setParcelas(null);
+                                      //  model.setParcelas(null);
 
-                                    } else {
+                                   // } else {
 
-                                        if (model.getParcelas().size() != cond.getQuantidadeParcelas()) {
+                                       // if (model.getParcelas().size() != cond.getQuantidadeParcelas()) {
 
-                                            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
+                                          //  retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
 
-                                        } else {
+                                       // } else {
 
                                             BigDecimal valor = BigDecimal.ZERO;
 
@@ -674,9 +674,9 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                                     }
                                              */
-                                        }
+                                       //}
 
-                                    }
+                                    //}
 
                                 }
 
