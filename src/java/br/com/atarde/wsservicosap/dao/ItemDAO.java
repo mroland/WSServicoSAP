@@ -12,9 +12,9 @@ public class ItemDAO {
 
         TSDataBaseBrokerIf broker = TSDataBaseBrokerFactory.getDataBaseBrokerIf(model.getEmpresaModel().getJndi());
 
-        broker.setSQL("SELECT OITM.\"ItemCode\", CASE WHEN OITM.\"InvntItem\" = 'Y' THEN TRUE ELSE FALSE END, CASE WHEN OITM.\"SellItem\" = 'Y' THEN TRUE ELSE FALSE END, CASE WHEN OITM.\"PrchseItem\" = 'Y' THEN TRUE ELSE FALSE END FROM " + model.getEmpresaModel().getDbInstancia() + ".OITM WHERE OITM.\"ItemCode\" = ?", model.getId());
+        broker.setSQL("SELECT OITM.\"ItemCode\", CASE WHEN OITM.\"InvntItem\" = 'Y' THEN TRUE ELSE FALSE END, CASE WHEN OITM.\"SellItem\" = 'Y' THEN TRUE ELSE FALSE END, CASE WHEN OITM.\"PrchseItem\" = 'Y' THEN TRUE ELSE FALSE END, OITM.\"ItemClass\" FROM " + model.getEmpresaModel().getDbInstancia() + ".OITM WHERE OITM.\"ItemCode\" = ?", model.getId());
 
-        return (ItemModel) broker.getObjectBean(ItemModel.class, "id", "flagControleEstoque", "flgItemVenda", "flagItemCompra");
+        return (ItemModel) broker.getObjectBean(ItemModel.class, "id", "flagControleEstoque", "flgItemVenda", "flagItemCompra", "classificacaoItemModel.id");
 
     }
 

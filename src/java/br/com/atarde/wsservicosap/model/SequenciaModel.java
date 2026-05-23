@@ -17,6 +17,9 @@ public class SequenciaModel implements Serializable {
     private Integer serial;
     private String modelo;
 
+    private FilialModel filialModel;
+    private Long idExterno;
+
     private EmpresaModel empresaModel;
 
     public SequenciaModel() {
@@ -67,4 +70,20 @@ public class SequenciaModel implements Serializable {
         this.empresaModel = empresaModel;
     }
 
+    public FilialModel getFilialModel() {
+        return filialModel;
+    }
+
+    public void setFilialModel(FilialModel filialModel) {
+        this.filialModel = filialModel;
+    }
+
+    public Long getIdExterno() {
+        return idExterno;
+    }
+
+    public void setIdExterno(Long idExterno) {
+        this.idExterno = idExterno;
+    }
+    
 }

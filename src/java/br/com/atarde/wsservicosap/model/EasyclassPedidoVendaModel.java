@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 @SuppressWarnings("serial")
-public class EasyclassPedidoVendaModel extends NotaFiscalSaidaABModel {
+public class EasyclassPedidoVendaModel extends PedidoVendaABModel {
 
     private ParceiroNegocioModel clienteModel;
     private BigDecimal uComissaoAgencia;
@@ -34,6 +34,11 @@ public class EasyclassPedidoVendaModel extends NotaFiscalSaidaABModel {
             this.setInterfaceId(interfaceId);
         }
 
+    }
+
+    public EasyclassPedidoVendaModel(EmpresaModel empresaModel) {
+
+        this.setEmpresaModel(empresaModel);
     }
 
     public Integer getUPermuta() {

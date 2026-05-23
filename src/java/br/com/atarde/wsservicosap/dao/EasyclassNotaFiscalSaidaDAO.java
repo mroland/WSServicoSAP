@@ -1,6 +1,5 @@
 package br.com.atarde.wsservicosap.dao;
 
-import br.com.atarde.wsservicosap.model.ClassificadosExecucaoNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaParcelaModel;

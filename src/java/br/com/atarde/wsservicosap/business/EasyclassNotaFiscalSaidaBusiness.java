@@ -2,6 +2,7 @@ package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao.EasyclassNotaFiscalSaidaDAO;
+import br.com.atarde.wsservicosap.dao.EasyclassPedidoVendaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
 import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
@@ -9,6 +10,7 @@ import br.com.atarde.wsservicosap.model.CSTModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.EasyclassNotaFiscalSaidaModel;
+import br.com.atarde.wsservicosap.model.EasyclassPedidoVendaModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
 import br.com.atarde.wsservicosap.model.ProjetoModel;
@@ -56,7 +58,7 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
 
             if ("".equals(retorno.toString())) {
 
-                if (!TSUtil.isEmpty(new EasyclassNotaFiscalSaidaDAO().obterIdExternoInterface(nota))) {
+                if (!TSUtil.isEmpty(new EasyclassNotaFiscalSaidaDAO().obterIdExternoInterface(nota)) || this.isExistePedidoVendaInterface(nota)) {
 
                     retorno.append(Constantes.NOTAFISCALEXPORTADA + "\n");
 
@@ -245,7 +247,15 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
 
         this.nota.setStatusModel(new StatusModel(0L));
 
-        new EasyclassNotaFiscalSaidaDAO().inserirInterface(this.nota);
+        if (this.nota.isFlagNotaFiscalSaida()) {
+
+            new EasyclassNotaFiscalSaidaDAO().inserirInterface(this.nota);
+
+        } else if (this.nota.isFlagPedidoVenda()) {
+
+            new EasyclassPedidoVendaDAO().inserirInterface(this.nota);
+
+        }
 
         retorno = null;
 
@@ -296,6 +306,24 @@ public class EasyclassNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                 }
 
             }
+        }
+
+        return retorno;
+
+    }
+
+    private boolean isExistePedidoVendaInterface(EasyclassNotaFiscalSaidaModel model) {
+
+        boolean retorno = false;
+
+        EasyclassPedidoVendaModel saida = new EasyclassPedidoVendaModel(model.getEmpresaModel());
+        saida.setOrigemModel(model.getOrigemModel());
+        saida.setIdExterno(model.getIdExterno());
+
+        if (!TSUtil.isEmpty(new EasyclassPedidoVendaDAO().obterIdExternoInterface(saida))) {
+
+            retorno = true;
+
         }
 
         return retorno;

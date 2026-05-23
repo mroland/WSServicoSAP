@@ -36,6 +36,10 @@ public class EasyclassNotaFiscalSaidaModel extends NotaFiscalSaidaABModel {
 
     }
 
+    public EasyclassNotaFiscalSaidaModel(EmpresaModel empresaModel) {
+        this.setEmpresaModel(empresaModel);
+    }
+
     public Integer getUPermuta() {
         return uPermuta;
     }

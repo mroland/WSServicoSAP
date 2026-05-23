@@ -240,5 +240,9 @@ public class Constantes {
     public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_ATN = "Favor inserir atributo filialModel.id=3(ATN) para origemModel.id = 14. ";
 
     public static final String OBJETO_OBRIGATORIO_NOTAFISCAL_FILIAL_JORNAL = "Favor inserir atributo filialModel.id=1(JORNAL) quando origemModel.id != 14. ";
+    
+    
+    public static final String CLASSIFICACAO_ITEM_SERVICO= "1";
+    public static final String CLASSIFICACAO_ITEM_MATERIAL= "2";
 
 }

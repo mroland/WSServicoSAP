@@ -1,12 +1,14 @@
 package br.com.atarde.wsservicosap.business;
 
 import br.com.atarde.wsservicosap.dao.ClassificadosContratoNotaFiscalSaidaDAO;
+import br.com.atarde.wsservicosap.dao.ClassificadosContratoPedidoVendaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
 import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.ClassificadosContratoNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.ClassificadosContratoNotaFiscalSaidaModel;
+import br.com.atarde.wsservicosap.model.ClassificadosContratoPedidoVendaModel;
 import br.com.atarde.wsservicosap.model.CodigoImpostoModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
@@ -55,7 +57,7 @@ public class ClassificadosContratoNotaFiscalSaidaBusiness extends NotaFiscalSaid
 
             if ("".equals(retorno.toString())) {
 
-                if (!TSUtil.isEmpty(new ClassificadosContratoNotaFiscalSaidaDAO().obterIdExternoInterface(nota))) {
+                if (!TSUtil.isEmpty(new ClassificadosContratoNotaFiscalSaidaDAO().obterIdExternoInterface(nota)) || this.isExistePedidoVendaInterface(nota)) {
 
                     retorno.append(Constantes.NOTAFISCALEXPORTADA + "\n");
 
@@ -214,7 +216,15 @@ public class ClassificadosContratoNotaFiscalSaidaBusiness extends NotaFiscalSaid
 
         this.nota.setStatusModel(new StatusModel(0L));
 
-        new ClassificadosContratoNotaFiscalSaidaDAO().inserirInterface(this.nota);
+        if (this.nota.isFlagNotaFiscalSaida()) {
+
+            new ClassificadosContratoNotaFiscalSaidaDAO().inserirInterface(this.nota);
+
+        } else if (this.nota.isFlagPedidoVenda()) {
+
+            new ClassificadosContratoPedidoVendaDAO().inserirInterface(this.nota);
+
+        }
 
         retorno = null;
 
@@ -265,6 +275,24 @@ public class ClassificadosContratoNotaFiscalSaidaBusiness extends NotaFiscalSaid
                 }
 
             }
+        }
+
+        return retorno;
+
+    }
+
+    private boolean isExistePedidoVendaInterface(ClassificadosContratoNotaFiscalSaidaModel model) {
+
+        boolean retorno = false;
+
+        ClassificadosContratoPedidoVendaModel saida = new ClassificadosContratoPedidoVendaModel(model.getEmpresaModel());
+        saida.setOrigemModel(model.getOrigemModel());
+        saida.setIdExterno(model.getIdExterno());
+
+        if (!TSUtil.isEmpty(new ClassificadosContratoPedidoVendaDAO().obterIdExternoInterface(saida))) {
+
+            retorno = true;
+
         }
 
         return retorno;

@@ -22,6 +22,8 @@ public class NotaFiscalSaidaABModel extends DocumentoABModel implements Serializ
     private ParcelaNotaFiscalSaidaModel parcelaNotaFiscalSaidaModel;
     private List<DespesaAdicionalModel> despesaAdicionalModelList;
     private BigDecimal percentualDesconto;
+    private boolean flagPedidoVenda = false;
+    private boolean flagNotaFiscalSaida = false;
 
     public ParceiroNegocioModel getClienteCobrancaModel() {
         return clienteCobrancaModel;
@@ -134,5 +136,23 @@ public class NotaFiscalSaidaABModel extends DocumentoABModel implements Serializ
     public void setInterfaceId(Long interfaceId) {
         this.interfaceId = interfaceId;
     }
+
+    public boolean isFlagPedidoVenda() {
+        return flagPedidoVenda;
+    }
+
+    public void setFlagPedidoVenda(boolean flagPedidoVenda) {
+        this.flagPedidoVenda = flagPedidoVenda;
+    }
+
+    public boolean isFlagNotaFiscalSaida() {
+        return flagNotaFiscalSaida;
+    }
+
+    public void setFlagNotaFiscalSaida(boolean flagNotaFiscalSaida) {
+        this.flagNotaFiscalSaida = flagNotaFiscalSaida;
+    }
+    
+    
 
 }

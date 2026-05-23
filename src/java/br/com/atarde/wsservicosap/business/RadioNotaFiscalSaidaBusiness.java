@@ -4,6 +4,7 @@ import br.com.atarde.wsservicosap.dao.CategoriaDAO;
 import br.com.atarde.wsservicosap.dao.EstoqueDAO;
 import br.com.atarde.wsservicosap.dao.ProjetoDAO;
 import br.com.atarde.wsservicosap.dao.RadioNotaFiscalSaidaDAO;
+import br.com.atarde.wsservicosap.dao.RadioPedidoVendaDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao2.back.RegraDistribuicaoDAO;
 import br.com.atarde.wsservicosap.model.CSTModel;
@@ -14,6 +15,7 @@ import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaLinhaModel;
 import br.com.atarde.wsservicosap.model.RadioNotaFiscalSaidaModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
 import br.com.atarde.wsservicosap.model.ProjetoModel;
+import br.com.atarde.wsservicosap.model.RadioPedidoVendaModel;
 import br.com.atarde.wsservicosap.model.RegraDistribuicaoModel;
 import br.com.atarde.wsservicosap.model.StatusModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
@@ -58,24 +60,22 @@ public class RadioNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
 
             if ("".equals(retorno.toString())) {
 
-                if (!TSUtil.isEmpty(new RadioNotaFiscalSaidaDAO().obterIdExternoInterface(nota))) {
+                if (!TSUtil.isEmpty(new RadioNotaFiscalSaidaDAO().obterIdExternoInterface(nota)) || this.isExistePedidoVendaInterface(nota)) {
 
                     retorno.append(Constantes.NOTAFISCALEXPORTADA + "\n");
 
                     return retorno.toString();
 
                 }
-                
-                if(!TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(2)){
-                    
+
+                if (!TSUtil.isEmpty(this.nota.getFilialModel()) && !TSUtil.isEmpty(this.nota.getFilialModel().getId()) && !this.nota.getFilialModel().getId().equals(2)) {
+
                     retorno.append(Constantes.OBJETO_FILIAL_RADIO + "\n");
-                    
+
                 }
 
-               // this.nota.setFilialModel(new FilialModel());
-
-               // this.nota.getFilialModel().setId(2);
-
+                // this.nota.setFilialModel(new FilialModel());
+                // this.nota.getFilialModel().setId(2);
                 if (!TSUtil.isEmpty(this.nota.getClienteModel())) {
 
                     this.nota.getClienteModel().setEmpresaModel(this.nota.getEmpresaModel());
@@ -281,7 +281,15 @@ public class RadioNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
 
         this.nota.setStatusModel(new StatusModel(0L));
 
-        new RadioNotaFiscalSaidaDAO().inserirInterface(this.nota);
+        if (this.nota.isFlagNotaFiscalSaida()) {
+
+            new RadioNotaFiscalSaidaDAO().inserirInterface(this.nota);
+
+        } else if (this.nota.isFlagPedidoVenda()) {
+
+            new RadioPedidoVendaDAO().inserirInterface(this.nota);
+
+        }
 
         retorno = null;
 
@@ -332,6 +340,24 @@ public class RadioNotaFiscalSaidaBusiness extends NotaFiscalSaidaBusiness {
                 }
 
             }
+        }
+
+        return retorno;
+
+    }
+
+    private boolean isExistePedidoVendaInterface(RadioNotaFiscalSaidaModel model) {
+
+        boolean retorno = false;
+
+        RadioPedidoVendaModel saida = new RadioPedidoVendaModel(model.getEmpresaModel());
+        saida.setOrigemModel(model.getOrigemModel());
+        saida.setIdExterno(model.getIdExterno());
+
+        if (!TSUtil.isEmpty(new RadioPedidoVendaDAO().obterIdExternoInterface(saida))) {
+
+            retorno = true;
+
         }
 
         return retorno;

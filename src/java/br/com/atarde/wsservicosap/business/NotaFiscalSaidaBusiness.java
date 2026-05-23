@@ -16,6 +16,7 @@ import br.com.atarde.wsservicosap.dao.NotaFiscalSaidaDAO;
 import br.com.atarde.wsservicosap.dao.PaisDAO;
 import br.com.atarde.wsservicosap.dao.ParceiroNegocioDAO;
 import br.com.atarde.wsservicosap.dao.ParceiroNegocioEnderecoDAO;
+import br.com.atarde.wsservicosap.dao.PedidoVendaDAO;
 import br.com.atarde.wsservicosap.dao.SequenciaDAO;
 import br.com.atarde.wsservicosap.dao.UtilizacaoDAO;
 import br.com.atarde.wsservicosap.dao.VendedorDAO;
@@ -27,6 +28,7 @@ import br.com.atarde.wsservicosap.model.EstadoModel;
 import br.com.atarde.wsservicosap.model.EstoqueModel;
 import br.com.atarde.wsservicosap.model.GrupoComissaoModel;
 import br.com.atarde.wsservicosap.model.IdentificadorFiscalModel;
+import br.com.atarde.wsservicosap.model.ItemModel;
 import br.com.atarde.wsservicosap.model.MunicipioModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaLinhaABModel;
 import br.com.atarde.wsservicosap.model.NotaFiscalSaidaABModel;
@@ -34,6 +36,8 @@ import br.com.atarde.wsservicosap.model.PaisModel;
 import br.com.atarde.wsservicosap.model.ParceiroNegocioEnderecoModel;
 import br.com.atarde.wsservicosap.model.ParceiroNegocioModel;
 import br.com.atarde.wsservicosap.model.ParcelaNotaFiscalSaidaABModel;
+import br.com.atarde.wsservicosap.model.PedidoVendaABModel;
+import br.com.atarde.wsservicosap.model.PedidoVendaModel;
 import br.com.atarde.wsservicosap.model.SequenciaModel;
 import br.com.atarde.wsservicosap.model.UtilizacaoModel;
 import br.com.atarde.wsservicosap.model.VendedorModel;
@@ -43,7 +47,11 @@ import br.com.topsys.exception.TSApplicationException;
 import br.com.topsys.util.TSUtil;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -579,7 +587,7 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
             } else {
 
-                if (!TSUtil.isEmpty(new NotaFiscalSaidaDAO().obterIdExterno(model))) {
+                if (!TSUtil.isEmpty(new NotaFiscalSaidaDAO().obterIdExterno(model)) || !TSUtil.isEmpty(this.isExistePedidoVendaPorIdExterno(model))) {
 
                     retorno.append(Constantes.NOTAFISCALEXPORTADA + "\n");
 
@@ -603,11 +611,37 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                     } else {
 
+                        Map<String, Set<ItemModel>> lista = new HashMap<>();
+
                         for (NotaFiscalSaidaLinhaABModel item : model.getNotaFiscalSaidaLinhaModelList()) {
 
                             item.setEmpresaModel(model.getEmpresaModel());
 
-                            retorno.append(this.validaLinhaNFF(item));
+                            retorno.append(this.validaLinhaNFF(item, lista));
+
+                        }
+
+                        if (lista.containsKey(Constantes.CLASSIFICACAO_ITEM_SERVICO)) {
+
+                            model.setFlagPedidoVenda(true);
+
+                        }
+
+                        if (lista.containsKey(Constantes.CLASSIFICACAO_ITEM_MATERIAL)) {
+
+                            model.setFlagNotaFiscalSaida(true);
+
+                        }
+
+                        if (model.isFlagNotaFiscalSaida() && model.isFlagPedidoVenda()) {
+
+                            retorno.append("Favor separar em 2 nff´s pois existem itens que são de serviço e itens que são de material em uma mesma transação.");
+
+                            String servicos = montarListaIds(lista, Constantes.CLASSIFICACAO_ITEM_SERVICO);
+                            String materiais = montarListaIds(lista, Constantes.CLASSIFICACAO_ITEM_MATERIAL);
+
+                            retorno.append("Itens de Serviço: ").append(servicos).append("\n");
+                            retorno.append("Itens de Material: ").append(materiais).append("\n");
 
                         }
 
@@ -633,51 +667,43 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                                 if (!TSUtil.isEmpty(model.getParcelas())) {
 
-                                  //  if (TSUtil.isEmpty(cond.getQuantidadeParcelas())) {
+                                    //  if (TSUtil.isEmpty(cond.getQuantidadeParcelas())) {
+                                    //  model.setParcelas(null);
+                                    // } else {
+                                    // if (model.getParcelas().size() != cond.getQuantidadeParcelas()) {
+                                    //  retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
+                                    // } else {
+                                    BigDecimal valor = BigDecimal.ZERO;
 
-                                      //  model.setParcelas(null);
+                                    for (ParcelaNotaFiscalSaidaABModel p : model.getParcelas()) {
 
-                                   // } else {
+                                        if (TSUtil.isEmpty(p.getDataVencimento()) || (!TSUtil.isEmpty(model.getDataVencimento()) && model.getDataVencimento().before(new Date()))) {
 
-                                       // if (model.getParcelas().size() != cond.getQuantidadeParcelas()) {
+                                            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_DATA_VENCIMENTO + Constantes.CAMPO_OBRIGATORIO + "\n");
 
-                                          //  retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_QTD_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
+                                        }
 
-                                       // } else {
+                                        if (TSUtil.isEmpty(p.getValor()) /*|| (!TSUtil.isEmpty(p.getValor()) && p.getValor().compareTo(BigDecimal.ZERO) <= 0)*/) {
 
-                                            BigDecimal valor = BigDecimal.ZERO;
+                                            retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_VALOR + Constantes.CAMPO_OBRIGATORIO + "\n");
 
-                                            for (ParcelaNotaFiscalSaidaABModel p : model.getParcelas()) {
+                                        } else {
 
-                                                if (TSUtil.isEmpty(p.getDataVencimento()) || (!TSUtil.isEmpty(model.getDataVencimento()) && model.getDataVencimento().before(new Date()))) {
+                                            valor = valor.add(p.getValor());
 
-                                                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_DATA_VENCIMENTO + Constantes.CAMPO_OBRIGATORIO + "\n");
+                                        }
 
-                                                }
+                                    }
 
-                                                if (TSUtil.isEmpty(p.getValor()) /*|| (!TSUtil.isEmpty(p.getValor()) && p.getValor().compareTo(BigDecimal.ZERO) <= 0)*/) {
-
-                                                    retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_PARCELA_VALOR + Constantes.CAMPO_OBRIGATORIO + "\n");
-
-                                                } else {
-
-                                                    valor = valor.add(p.getValor());
-
-                                                }
-
-                                            }
-
-                                            /*
+                                    /*
                                     if (model.getValor().setScale(2, RoundingMode.HALF_UP).compareTo(valor.setScale(2, RoundingMode.HALF_UP)) != 0) {
 
                                             retorno.append(Constantes.OBJETO_OBRIGATORIO_NOTAFISCALSAIDA_VALOR_PARCELAS + Constantes.CAMPO_OBRIGATORIO + "\n");
 
                                     }
-                                             */
-                                       //}
-
+                                     */
                                     //}
-
+                                    //}
                                 }
 
                             }
@@ -720,6 +746,16 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                         }
 
+                        if (model.isFlagNotaFiscalSaida()) {
+
+                            if (TSUtil.isEmpty(new SequenciaDAO().obterInterface(model.getFilialModel(), Boolean.TRUE))) {
+
+                                retorno.append("Sequência não mapeada na interface para filial " + "\n");
+
+                            }
+
+                        }
+
                     } else {
 
                         retorno.append(Constantes.SEQUENCIA_INEXISTENTE + "\n");
@@ -736,7 +772,27 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
     }
 
-    private String validaLinhaNFF(NotaFiscalSaidaLinhaABModel model) {
+    private String montarListaIds(Map<String, Set<ItemModel>> lista, String chave) {
+
+        Set<ItemModel> itens = lista.get(chave);
+
+        if (itens == null || itens.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (ItemModel item : itens) {
+            if (sb.length() > 0) {
+                sb.append(",");
+            }
+            sb.append(item.getId());
+        }
+
+        return sb.toString();
+    }
+
+    private String validaLinhaNFF(NotaFiscalSaidaLinhaABModel model, Map<String, Set<ItemModel>> lista) {
 
         StringBuilder retorno = new StringBuilder();
 
@@ -748,11 +804,19 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
             model.getItemModel().setEmpresaModel(model.getEmpresaModel());
 
-            if (TSUtil.isEmpty(new ItemDAO().obter(model.getItemModel()))) {
+            ItemModel itemModel = new ItemDAO().obter(model.getItemModel());
+
+            if (TSUtil.isEmpty(itemModel)) {
 
                 retorno.append(Constantes.OBJETO_OBRIGATORIO_LINHA_ITEM + Constantes.CAMPO_OBRIGATORIO + "\n");
 
             } else {
+
+                String chave = itemModel.isServico()
+                        ? Constantes.CLASSIFICACAO_ITEM_SERVICO
+                        : Constantes.CLASSIFICACAO_ITEM_MATERIAL;
+
+                lista.computeIfAbsent(chave, k -> new HashSet<>()).add(itemModel);
 
                 if (TSUtil.isEmpty(model.getItemModel().getEstoqueModel())) {
 
@@ -768,6 +832,7 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
 
                 }
             }
+
         }
 
         if (TSUtil.isEmpty(model.getQuantidade()) || (model.getQuantidade() == 0)) {
@@ -902,6 +967,17 @@ public class NotaFiscalSaidaBusiness extends DocumentoABBusiness {
         }
 
         return retorno.toString();
+
+    }
+
+    private PedidoVendaModel isExistePedidoVendaPorIdExterno(NotaFiscalSaidaABModel model) {
+
+        PedidoVendaABModel pedidoVenda = new PedidoVendaABModel();
+        pedidoVenda.setEmpresaModel(model.getEmpresaModel());
+        pedidoVenda.setIdExterno(model.getIdExterno());
+        pedidoVenda.setOrigemModel(model.getOrigemModel());
+
+        return new PedidoVendaDAO().obterIdExterno(pedidoVenda);
 
     }
 
